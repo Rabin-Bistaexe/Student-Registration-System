@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Student Registration System</h1>
+        <p>Register Students and Manage Records</p>
+    </header>
+
+
+    <main>
+
+        <!-- REGISTRATION FORM -->
+        <section class="form-section">
+
+            <h2 id="form-title">Register New Student</h2>
+
+            <form id="student-form">
+
+                <div class="form-group">
+
+                    <label for="full-name">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="full-name"
+                        name="full_name"
+                        placeholder="Enter full name"
+                        required
+                    >
+
+                    <span id="name-span" class="error-message"></span>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter email address"
+                        required
+                    >
+
+                    <span id="email-span" class="error-message"></span>
+
+                </div>
+
+
+                <button type="submit" id="submit-btn">
+                    Register
+                </button>
+
+                <button type="button" id="cancel-btn" hidden>
+                    Cancel Edit
+                </button>
+
+            </form>
+
+            <p id="form-message" role="status" aria-live="polite"></p>
+
+        </section>
+
+
+        <!-- STUDENT RECORDS -->
+        <section class="students-section">
+
+            <div class="section-header">
+
+                <h2>Registered Students</h2>
+
+                <button type="button" id="export-btn">
+                    Export CSV
+                </button>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats-container">
+
+                <div class="stat-card">
+
+                    <h3>Total Students</h3>
+
+                    <p id="total-students">0</p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <h3>Matching Students</h3>
+
+                    <p id="matching-students">0</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- SEARCH AND SORT -->
+            <div class="search-container">
+
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Search by name or email..."
+                >
+
+                <select id="sort-select">
+
+                    <option value="default">Sort By</option>
+
+                    <option value="name-asc">Name (A-Z)</option>
+
+                    <option value="name-desc">Name (Z-A)</option>
+
+                    <option value="id-asc">ID (Low to High)</option>
+
+                    <option value="id-desc">ID (High to Low)</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- STUDENT RECORDS -->
+            <div
+                id="students-container"
+                aria-live="polite"
+                aria-busy="false"
+            ></div>
+
+
+            <!-- PAGINATION -->
+            <div class="pagination">
+
+                <button type="button" id="prev-btn" disabled>
+                    Previous
+                </button>
+
+                <span id="page-info">Page 0 of 0</span>
+
+                <button type="button" id="next-btn" disabled>
+                    Next
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- TOAST NOTIFICATIONS -->
+    <div
+        id="toast-container"
+        aria-live="polite"
+        aria-atomic="true"
+    ></div>
+
+
+    <!-- DELETE CONFIRMATION MODAL -->
+    <div id="confirm-modal" class="modal-overlay" hidden>
+
+        <div
+            class="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-title"
+        >
+
+            <h2 id="modal-title">Confirm Deletion</h2>
+
+            <p>Are you sure you want to delete this student?</p>
+
+            <div class="modal-actions">
+
+                <button type="button" id="cancel-delete-btn">
+                    Cancel
+                </button>
+
+                <button type="button" id="confirm-delete-btn">
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
